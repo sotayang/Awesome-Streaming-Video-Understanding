@@ -29,7 +29,12 @@
 
 ## Overview
 
-In **streaming (online) video understanding**, a model receives frames in sequence and makes decisions using only what it has seen so far. A real-time assistant must decide when to respond and what to remember as the stream grows.
+In **streaming (online) video understanding**, a model receives frames in sequence and makes decisions using only what it has seen so far.
+
+This paradigm introduces two fundamental challenges.
+
+1.  **Proactive Decision-Making (`When` to Act):** Determining the optimal moment to generate a response, ask for clarification, or remain silent.
+2.  **Efficient Resource Management (`How` to Sustain):** Managing ever-growing context (memory/KV cache) and computational load for perpetual, real-time processing.
 
 The colors in the timeline correspond to three sections of this list.
 
@@ -44,14 +49,6 @@ The colors in the timeline correspond to three sections of this list.
 [Full-resolution PNG](./assets/Timeline.png?raw=true) · [Models by release date](#complete-model-list-by-release-date) · [Benchmarks and datasets by release date](#complete-dataset-list-by-release-date)
 
 The timeline highlights selected work through November 2026. The linked tables include later additions.
-
-<details>
-<summary>Notes on the timeline</summary>
-
-- In January–February 2026, “ROME” refers to [ROMA](https://arxiv.org/abs/2601.10323).
-- The figure places [OVBench](https://arxiv.org/abs/2501.00584) in April 2025. The tables list it alongside VideoChat-Online in January 2025.
-
-</details>
 
 ### Table of Contents
 
