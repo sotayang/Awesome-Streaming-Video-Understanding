@@ -8,7 +8,7 @@
 ![GitHub Stars](https://img.shields.io/github/stars/sotayang/Awesome-Streaming-Video-Understanding?style=social)
 ![GitHub Forks](https://img.shields.io/github/forks/sotayang/Awesome-Streaming-Video-Understanding?style=social)
 ![Last Commit](https://img.shields.io/github/last-commit/sotayang/Awesome-Streaming-Video-Understanding)
-![Papers](https://img.shields.io/badge/Papers-100+-blue)
+![Papers](https://img.shields.io/badge/Papers-150%2B-blue)
 ![PRs Welcome](https://img.shields.io/badge/PRs-welcome-orange.svg)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
@@ -17,7 +17,7 @@
 
 **🤖 Building the Eyes & Mind of J.A.R.V.I.S. — One Frame at a Time**
 <p align="center">
-  🔥 <b>The most comprehensive list</b> of papers, code, and datasets for 
+  🔥 A curated collection of papers, code, and datasets for
   <br>real-time, always-on, interactive video AI.
 </p>
 
@@ -27,49 +27,57 @@
 
 - **[2026.06]** 🔥🔥🔥 We release our Survey [**Towards Online Interactors: A Comprehensive Survey on Streaming Video Understanding**](https://sotayang.github.io/Streaming_Video_Understanding_Survey.pdf)! Check it out and give us a ⭐ if you find it helpful!
 
-## **Overview**
+## Overview
 
-This repository provides a curated collection of research papers, models, and datasets focused on **Streaming (Online) Video Understanding**. The field aims to develop AI assistants capable of J.A.R.V.I.S.-like continuous multimodal perception and interaction. Unlike traditional offline video understanding, where models have access to the complete video beforehand, streaming models must operate under real-time, causal constraints: frames arrive sequentially, and decisions at any moment can only rely on past and present information, without the ability to rewind or preview future content.
+In **streaming (online) video understanding**, a model receives frames in sequence and makes decisions using only what it has seen so far. A real-time assistant must decide when to respond and what to remember as the stream grows.
 
-This paradigm introduces two fundamental challenges:
-1.  **Proactive Decision-Making (`When` to Act):** Determining the optimal moment to generate a response, ask for clarification, or remain silent.
-2.  **Efficient Resource Management (`How` to Sustain):** Managing ever-growing context (memory/KV cache) and computational load for perpetual, real-time processing.
+The colors in the timeline correspond to three sections of this list.
 
-The repository is organized to reflect these core challenges and the supporting ecosystem:
+* **Response control** (green) covers how [proactive models](#-proactive-streaming-models) decide when to speak, ask a question, or stay silent.
+* **Perception and memory management** (blue) covers how [reactive models](#-reactive-streaming-models) select inputs, maintain working memory, compress past observations, and retrieve relevant details when a question arrives.
+* **[Benchmarks and datasets](#-benchmarks--datasets)** (gray) cover video question answering, live narration, and response timing.
 
-*   **🔔 Proactive Streaming Models:** Approaches for deciding *when* to interact, including token-driven triggering (EOS), dedicated classifiers, perplexity validation, and visual-based detection.
-*   **📺 Reactive Streaming Models:** Techniques for efficient *long-context* processing, covering KV cache management, hierarchical memory, retrieval-augmentation, and computational optimizations.
-*   **📊 Benchmarks & Datasets:** Key datasets for evaluating capabilities in multi-turn dialogue, real-time captioning, and proactive timing.
+### Timeline
 
-This list serves as a reference for researchers and practitioners exploring the frontier of always-on, interactive video AI systems. Love this awesome list? Help others discover it by starring the repository! ⭐
+[![Timeline of selected streaming video models, benchmarks, and datasets from 2019 through November 2026](./assets/Timeline-preview.jpg)](./assets/Timeline.png?raw=true)
 
-![image](./assets/Timeline.png)
+[Full-resolution PNG](./assets/Timeline.png?raw=true) · [Models by release date](#complete-model-list-by-release-date) · [Benchmarks and datasets by release date](#complete-dataset-list-by-release-date)
 
-### <font size=5><center><b> Table of Contents </b> </center></font>
-- [Awesome-Streaming-Video-Understanding ](#awesome-streaming-video-understanding-)
-  - [🔥 News](#-news)
-  - [**Overview**](#overview)
-    - [ Table of Contents  ](#-table-of-contents--)
-  - [🔔 Proactive Streaming Models](#-proactive-streaming-models)
-    - [Token-Driven Triggering via EOS / Action Token](#token-driven-triggering-via-eos--action-token)
-    - [Dedicated Classification Heads / Detectors](#dedicated-classification-heads--detectors)
-    - [Uncertainty \& Perplexity Validation](#uncertainty--perplexity-validation)
-    - [Visual Change / Event-based Trigger](#visual-change--event-based-trigger)
-  - [📺 Reactive Streaming Models](#-reactive-streaming-models)
-    - [KV Cache Management \& Eviction](#kv-cache-management--eviction)
-    - [Hierarchical Memory \& Summarization](#hierarchical-memory--summarization)
-    - [Retrieval-Augmented Mechanisms](#retrieval-augmented-mechanisms)
-    - [Computational Efficiency \& Sparse Computing](#computational-efficiency--sparse-computing)
-  - [📊 Benchmarks \& Datasets](#-benchmarks--datasets)
-    - [Multi-Turn Dialogue \& QA](#multi-turn-dialogue--qa)
-    - [Real-time Captioning \& Narration](#real-time-captioning--narration)
-    - [Proactive Response \& Timing Evaluation](#proactive-response--timing-evaluation)
-  - [🏆 Competitions](#-competitions)
-    - [Complete Model List by Release Date](#complete-model-list-by-release-date)
-    - [Complete Dataset List by Release Date](#complete-dataset-list-by-release-date)
-  - [📚 Citation](#-citation)
-  - [🚀 Contributing](#-contributing)
-  - [❤️ Contact](#️-contact)
+The timeline highlights selected work through November 2026. The linked tables include later additions.
+
+<details>
+<summary>Notes on the timeline</summary>
+
+- In January–February 2026, “ROME” refers to [ROMA](https://arxiv.org/abs/2601.10323).
+- The figure places [OVBench](https://arxiv.org/abs/2501.00584) in April 2025. The tables list it alongside VideoChat-Online in January 2025.
+
+</details>
+
+### Table of Contents
+
+- [🔥 News](#-news)
+- [Overview](#overview)
+- [Timeline](#timeline)
+- [🔔 Proactive Streaming Models](#-proactive-streaming-models)
+  - [Token-Driven Triggering via EOS / Action Token](#token-driven-triggering-via-eos--action-token)
+  - [Dedicated Classification Heads / Detectors](#dedicated-classification-heads--detectors)
+  - [Uncertainty \& Perplexity Validation](#uncertainty--perplexity-validation)
+  - [Visual Change / Event-based Trigger](#visual-change--event-based-trigger)
+- [📺 Reactive Streaming Models](#-reactive-streaming-models)
+  - [KV Cache Management \& Eviction](#kv-cache-management--eviction)
+  - [Hierarchical Memory \& Summarization](#hierarchical-memory--summarization)
+  - [Retrieval-Augmented Mechanisms](#retrieval-augmented-mechanisms)
+  - [Computational Efficiency \& Sparse Computing](#computational-efficiency--sparse-computing)
+- [📊 Benchmarks \& Datasets](#-benchmarks--datasets)
+  - [Multi-Turn Dialogue \& QA](#multi-turn-dialogue--qa)
+  - [Real-time Captioning \& Narration](#real-time-captioning--narration)
+  - [Proactive Response \& Timing Evaluation](#proactive-response--timing-evaluation)
+- [🏆 Competitions](#-competitions)
+- [Complete Model List by Release Date](#complete-model-list-by-release-date)
+- [Complete Dataset List by Release Date](#complete-dataset-list-by-release-date)
+- [📚 Citation](#-citation)
+- [🚀 Contributing](#-contributing)
+- [❤️ Contact](#️-contact)
 
 ---
 
@@ -90,7 +98,7 @@ This list serves as a reference for researchers and practitioners exploring the 
 | [Response-G1: Explicit Scene Graph Modeling for Proactive Streaming Video Understanding](https://aclanthology.org/2026.acl-long.2042/)                                 | Response-G1      | 2026/05 | [Link](https://github.com/PolyX-Research/Response-G1)                                     | ACL 2026          | **Scene-Graph-Based / Proactive Decision**: A training-free framework that establishes explicit, structured alignment between accumulated visual evidence and query response conditions via scene graphs. Generates query-guided scene graphs online, retrieves semantically relevant historical graphs from a dynamic memory bank, and uses retrieval-augmented trigger prompting to make per-frame silence/response decisions and answer generation.                                                                                                             |
 | [EvoStreaming: Your Offline Video Model Is a Natively Streaming Assistant](https://arxiv.org/abs/2605.10343)                                                           | EvoStreaming     | 2026/05 | N/A                                                                                       | arXiv        | **Self-Evolved Timing Policy + RealStreamEval:** The base VideoLLM generates and annotates streaming trajectories to learn when to stay silent or respond through LoRA tuning. RealStreamEval scores frame-level interaction timing and penalizes unnecessary replies. |
 | [StreamPro: From Reactive Perception to Proactive Decision-Making in Streaming Video](https://arxiv.org/abs/2605.16381)                                                                        | StreamPro       | 2026/05 | N/A                                                             | arXiv        | **CB-Stream Loss + Multi-Grained RL:** Formulates "Proactive Agency" to evaluate decision-making under partial observations. Introduces Class-Balanced (CB) Stream Loss during SFT to handle extreme silence/response imbalance, and optimizes GRPO using a multi-grained reward combining turn-level F1 (accuracy + timing) and trajectory-level rubric criteria (granularity, sequencing, coverage). |
-| [Thinking in Streaming Video](https://arxiv.org/abs/2603.12938)                                                                      | ThinkStream         | 2026/03 | [Link](https://github.com/CASIA-IVA-Lab/ThinkStream/)                     | ECCV 2026            | **Watch–Think–Speak Streaming Reasoning**: Introduces a streaming video reasoning framework decides *when to respond*, and uses **reasoning compressed streaming memory (RCSM)** to compress reasoning history and replace outdated visual tokens for low-latency, memory-efficient streaming.|
+| [Thinking in Streaming Video](https://arxiv.org/abs/2603.12938)                                                                      | ThinkStream         | 2026/03 | [Link](https://github.com/CASIA-IVA-Lab/ThinkStream/)                     | ECCV 2026            | **Watch–Think–Speak Streaming Reasoning**: Introduces a streaming video reasoning framework that decides *when to respond* and uses **reasoning compressed streaming memory (RCSM)** to compress reasoning history and replace outdated visual tokens for low-latency, memory-efficient streaming.|
 | [StreamingClaw Technical Report](https://arxiv.org/abs/2603.22120)                                                                      | StreamingClaw      | 2026/03 | [Link](https://jackyu6.github.io/StreamingClaw-Page/)     | arXiv    | **Dedicated Trigger Tokens**: Customizes dedicated trigger tokens for different scenarios; Proposes a unified agent framework that tackles the fundamental limitations in the real-time perception-action closed loop of existing embodied architectures. |
 | [Memento: Toward an All-Day Proactive Assistant for Ultra-Long Streaming Video](https://proceedings.iclr.cc/paper_files/paper/2026/file/3b5f4587a0bdb81ecc6ce9d82320a5c2-Paper-Conference.pdf) | Memento         | 2026/01 | N/A                                                             | ICLR 2026         | **Dynamic Memory + SAMA:** Designed for ultra-long video streams (up to 7 hours). Employs Dynamic Memory (DM) with a Remember-and-Forget gating strategy and Query-related Memory Selection (QMS) to retain sparse, relevant context; introduces Step-Aware Memory Attention (SAMA) to ensure temporally aligned and stable supervision over dynamically evolving memory banks.                        |
 | [Streaming Video Instruction Tuning](https://arxiv.org/abs/2512.21334)                                                                      | Streamo         | 2025/12 | [Link](https://jiaerxia.github.io/Streamo/)                     | arXiv            | **State-Token Unified Triggering**: Introduces explicit **response state tokens** (Silence / Standby / Response) and integrates *when to respond* and *what to say* into a single autoregressive sequence; applies **focal-weighted loss** to mitigate extreme state imbalance. |
@@ -132,7 +140,7 @@ This list serves as a reference for researchers and practitioners exploring the 
 | [EgoSpeak: Learning When to Speak for Egocentric Conversational Agents in the Wild](https://arxiv.org/abs/2502.14892)                                                      | EgoSpeak     | 2025/02 | [Link](https://github.com/jun297/EgoSpeak) | NAACL 2025 | **Classification Head Trigger**:The model EgoSpeak outputs a continuous speak-probability that a conversational agent can leverage in real time (e.g., by triggering speech once the probability surpasses a threshold).                                                                                                                                                                                         |
 | [Dispider: Enabling Video LLMs with Active Real-Time Interaction via Disentangled Perception, Decision, and Reaction](https://arxiv.org/abs/2501.03218)                    | Dispider     | 2025/01 | [Link](https://github.com/Mark12Ding/Dispider)         | CVPR 2025    | **Disentangled Decision Module**: Decouples **Perception** (streaming), **Decision** (when to speak), and **Reaction** (generation) into asynchronous modules. Uses a lightweight decision model to trigger the heavy reaction model only when needed.                                                                                                                                                           |
 | [VideoLLM Knows When to Speak: Enhancing Time-Sensitive Video Comprehension with Video-Text Duet Interaction Format](https://arxiv.org/abs/2411.17991)                     | MMDuet       | 2024/11 | [Link](https://github.com/yellow-binary-tree/MMDuet)   | EMNLP 2025        | **Dual-Head Trigger**: Trains two binary classification heads (**Informative Head** & **Relevance Head**) to decide when to interrupt the video stream and generate a response. Enables "Duet" interaction format.                                                                                                                                                                                               |
-| [Streamlined Dense Video Captioning](https://arxiv.org/abs/1904.03870)                                                                                                     | SDVC         | 2019/04 | [Link](https://github.com/ranjaykrishna/densevid_eval) | CVPR 2019    | **Event Sequence Generation**: Uses an **Event Sequence Generation Network** (Pointer Net) to adaptively select a sequence of event proposals, which then triggers the captioning network. (Note: Offline method).                                                                                                                                                                                               |
+| [Streamlined Dense Video Captioning](https://arxiv.org/abs/1904.03870)                                                                                                     | SDVC         | 2019/04 | [Evaluation](https://github.com/ranjaykrishna/densevid_eval) | CVPR 2019    | **Event Sequence Generation**: Uses an **Event Sequence Generation Network** (Pointer Net) to adaptively select a sequence of event proposals, which then triggers the captioning network. (Note: Offline method).                                                                                                                                                                                               |
 
 ### Uncertainty & Perplexity Validation
 *Models that monitor PPL spikes or uncertainty scores to initiate interaction.* For previously spoken content, new frames are validated for perplexity: low perplexity indicates the content remains unchanged, thus no repeated decoding is needed (silent); high perplexity indicates new content in the frame, triggering a response.
@@ -149,7 +157,7 @@ This list serves as a reference for researchers and practitioners exploring the 
 |:-------------------------------------------------------------------------------------------------------------------| :-------------- | :------ | :----------------------------------------- | :---------- |:---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | [Foresight: Planning Future Perception in Streaming VLMs without Retraining](https://arxiv.org/abs/2610.03123) | Foresight | 2026/10 | [Link](https://thenaivekid.github.io/foresight/) | arXiv | **Training-free Siamese Perception Planning**: Two Siamese copies of a frozen **Qwen3-VL-8B** share a KV cache; one ingests the stream while the other plans **when to reason, what to check, and how many FPS to sample**. Best mean joint F1 on OmniPro Online; evaluated on StreamingBench and OVO-Bench. |
 | [GROVE: Growing and Reasoning over Temporally Stratified Memory from Streaming Video Experience](https://arxiv.org/abs/2608.02392)                                     | GROVE            | 2026/08 | [Link](https://github.com/SitongGong/GROVE)                                               | arXiv        | **Temporally Stratified Memory & Scale-Native Retrieval**: Causally constructs a memory stratified across temporal scales into perceptual traces, moments, episodes, and cross-day recurring patterns. Equips each stratum with a scale-native retrieval skill (Perception Lookup, Moment Recall, Episode Replay, Pattern Traversal) and shares this substrate between user-initiated reactive QA and situation-triggered proactive assistance via agentic reasoning.                                                                                              |
-| [IPIBench: Evaluating Interactive Proactive Intelligence of MLLMs under Continuous Streams](https://arxiv.org/abs/2605.27074) | IPI-Agent | 2026/05 | [Link](https://lijinzhao30.github.io/IPIBench/) | arXiv | **Training-free Interaction Control + Temporal Gating**: Turns offline MLLMs into streaming assistants with an interaction-control policy for reactive/proactive/management instructions and a temporal-gating mechanism to stabilize proactive triggering and multi-turn coordination. |
+| [IPIBench: Evaluating Interactive Proactive Intelligence of MLLMs under Continuous Streams](https://arxiv.org/abs/2605.27074) | IPI-Agent | 2026/05 | [Link](https://lijinzhao30.github.io/IPIBench/) | NeurIPS 2026 | **Training-free Interaction Control + Temporal Gating**: Turns offline MLLMs into streaming assistants with an interaction-control policy for reactive/proactive/management instructions and a temporal-gating mechanism to stabilize proactive triggering and multi-turn coordination. |
 | [Color When It Counts: Grayscale-Guided Online Triggering for Always-On Streaming Video Sensing](https://arxiv.org/abs/2603.22466) | ColorTrigger | 2026/03 | [Link](https://lvgd.github.io/ColorTrigger/) | CVPR 2026 | **Grayscale-Guided Color Trigger**: Proposes a **grayscale-always, color-on-demand** paradigm for streaming video sensing. Uses causal windowed grayscale affinity analysis with a lightweight training-free QP trigger and credit-budgeted controller to selectively activate RGB capture, combined with dynamic token routing to reduce sensing and inference costs. |
 | [QueryStream](https://openreview.net/pdf?id=738HjJEbml)                                                            | QueryStream     | 2026/01 | [Link](https://github.com/Zhangkr2003/QueryStream) | ICLR 2026 | **Training-free Framework**: Uses **Query-Aware Differential Pruning (QDP)** to filter tokens by jointly evaluating semantic relevance and temporal novelty. Designs **Relevance-Triggered Active Response (RTAR)** policy to dynamically trigger responses. |
 | [TimeChat-Online: 80% Visual Tokens are Naturally Redundant in Streaming Videos](https://arxiv.org/abs/2504.17343) | TimeChat-Online | 2025/04 | [Link](https://timechat-online.github.io/) | ACM MM 2025 | **Visual Change Trigger**: Uses **Differential Token Drop (DTD)** to prune redundant tokens. Monitors the **token drop ratio**; sudden drops indicate scene transitions, which serve as natural **triggers** for proactive responding. |
@@ -272,7 +280,7 @@ This list serves as a reference for researchers and practitioners exploring the 
 
 | Paper                                                                                                                                            | Dataset         | Date    | Link                                                            | Venue        | Tasks                                                                                                                               |
 |:-------------------------------------------------------------------------------------------------------------------------------------------------|:----------------|:--------|:----------------------------------------------------------------|:-------------|:------------------------------------------------------------------------------------------------------------------------------------|
-| [MemInStream: Memorizing or Merely Recognizing? Rethinking Streaming Video Memory Evaluation](https://arxiv.org/abs/2611.15640) | MemInStream | 2026/11 | [Link](https://huggingface.co/datasets/zizi32/MemInStream) | arXiv | Evidnece-Controlled Memory Evaluation (Episodic Retrieval, State Tracking & Updating, Multi-Evidence Integration, Contextual Memory) |
+| [MemInStream: Memorizing or Merely Recognizing? Rethinking Streaming Video Memory Evaluation](https://arxiv.org/abs/2611.15640) | MemInStream | 2026/11 | [Link](https://huggingface.co/datasets/zizi32/MemInStream) | arXiv | Evidence-Controlled Memory Evaluation (Episodic Retrieval, State Tracking & Updating, Multi-Evidence Integration, Contextual Memory) |
 | [Interactive Visual Gym: Evaluating Visual Assistants with Simulated Human Users in Interactive Worlds](https://arxiv.org/abs/2611.08286) | IVG-Bench | 2026/11 | [Link](https://github.com/SalesforceAIResearch/Interactive-Visual-Gym) | ICLR 2027 | Multi-turn Interactive Evaluation with Simulated Human Users, Closed-loop Visual Assistance in Interactive Worlds (Cooking, Household, Mobile UI), User Mistake Detection, Interaction Quality |
 | [TwinPast: Benchmarking Historical Evidence Use in Streaming Video Understanding with Evidence Contrastive Video Pairs](https://arxiv.org/abs/2610.41983) | TwinPast | 2026/10 | [Link](https://huggingface.co/datasets/younght/TwinPast) | arXiv | Historical Evidence Use, Evidence-contrastive Video QA, Temporal Reference and Event-order Reasoning |
 | [TRACE: Temporal Audit and Condition-aware Evaluation of Streaming Video Understanding](https://arxiv.org/abs/2609.30670) | TRACE | 2026/09 | [Link](https://huggingface.co/datasets/omlab/trace-bench) | arXiv | Temporally Audited Video QA, Evidence Timing, Instruction-dependent Triggering, Answer Quality and Response Reliability |
@@ -346,7 +354,7 @@ This list serves as a reference for researchers and practitioners exploring the 
 |:------------------------------------------------------|:------------|
 | [AI Coach](https://varworkshop.github.io/challenges/) |  CVPR 2026  |
 
-### Complete Model List by Release Date
+## Complete Model List by Release Date
 
 <details> <summary>Models</summary>
 
@@ -360,6 +368,7 @@ This list serves as a reference for researchers and practitioners exploring the 
 | [DeltaStreamer: Towards Human-Like Agentic Streaming Video Understanding](https://arxiv.org/abs/2610.19849) | DeltaStreamer | 2026/10 | [Link](https://github.com/BBBBchan/DeltaStreamer) | arXiv |
 | [DirCast: Live Esports Directing and Commentary with a Single Streaming Video-Language Model](https://arxiv.org/abs/2610.31734) | DirCast | 2026/10 | [Link](https://github.com/ZixianGao/DirCast-code) | arXiv |
 | [Cache Locally, Recompute Selectively for Streaming Video Understanding](https://arxiv.org/abs/2610.29229) | FrameBlend | 2026/10 | N/A | arXiv |
+| [Foresight: Planning Future Perception in Streaming VLMs without Retraining](https://arxiv.org/abs/2610.03123) | Foresight | 2026/10 | [Link](https://thenaivekid.github.io/foresight/) | arXiv |
 | [CoFiE: Coarse-to-Fine Evidence Selection for Efficient Streaming Video Understanding](https://aclanthology.org/2026.emnlp-main.518/) | CoFiE | 2026/09 | [Link](https://github.com/AstoriaJiang/CoFiE) | EMNLP 2026 |
 | [MEMO: Multi-Level Entity-Aware Memory for Streaming Video Understanding](https://doi.org/10.1145/3767308.3835688) | MEMO | 2026/09 | [Link](https://github.com/Cecilia384/MEMO) | ACM MM 2026 |
 | [ShallowStream: Index Shallow then Answer Deep for Streaming Video Understanding](https://arxiv.org/abs/2609.02780) | ShallowStream | 2026/09 | N/A | arXiv |
@@ -390,7 +399,7 @@ This list serves as a reference for researchers and practitioners exploring the 
 | [EvoStreaming: Your Offline Video Model Is a Natively Streaming Assistant](https://arxiv.org/abs/2605.10343) | EvoStreaming | 2026/05 | N/A | arXiv |
 | [An Efficient Streaming Video Understanding Framework with Agentic Control](https://arxiv.org/abs/2605.17921) | R3-Streaming | 2026/05 | N/A | arXiv |
 | [MuKV: Multi-Grained KV Cache Compression for Long Streaming Video Question-Answering](https://arxiv.org/abs/2605.22269) | MuKV | 2026/05 | [Link](https://github.com/IMBALDY/MuKV) | CVPR 2026 |
-| [IPIBench: Evaluating Interactive Proactive Intelligence of MLLMs under Continuous Streams](https://arxiv.org/abs/2605.27074) | IPI-Agent | 2026/05 | [Link](https://lijinzhao30.github.io/IPIBench/) | arXiv |
+| [IPIBench: Evaluating Interactive Proactive Intelligence of MLLMs under Continuous Streams](https://arxiv.org/abs/2605.27074) | IPI-Agent | 2026/05 | [Link](https://lijinzhao30.github.io/IPIBench/) | NeurIPS 2026 |
 | [StreamPro: From Reactive Perception to Proactive Decision-Making in Streaming Video](https://arxiv.org/abs/2605.16381) | StreamPro | 2026/05 | N/A | arXiv |
 | [Semantic-Aware Adaptive Visual Memory for Streaming Video Understanding](https://arxiv.org/abs/2605.07897) | SAVEMem | 2026/05 | [Link](https://github.com/wuhang03/savemem) | arXiv |
 | [CoRDS: Coreset-based Representative and Diverse Selection for Streaming Video Understanding](https://arxiv.org/abs/2605.14310) | CoRDS | 2026/05 | [Link](https://github.com/ailarmhz/CoRDS) | arXiv |
@@ -479,11 +488,12 @@ This list serves as a reference for researchers and practitioners exploring the 
 | [Streaming Long Video Understanding with Large Language Models](https://arxiv.org/abs/2405.16009)                                                                          | VideoStreaming     | 2024/05 | N/A                                                                                       | NeurIPS 2024      |
 | [Synchronized Video Storytelling: Generating Video Narrations with Structured Storyline](https://arxiv.org/abs/2405.14040)                                                 | VideoNarrator      | 2024/05 | [Link](https://github.com/alibaba/alimama-video-narrator)                                 | ACL 2024          |
 | [Streaming Dense Video Captioning](https://arxiv.org/abs/2404.01297)                                                                                                       | StreamingDVC       | 2024/04 | [Link](https://github.com/google-research/scenic/tree/main/scenic/projects/streaming_dvc) | CVPR 2024         |
-| [Streamlined Dense Video Captioning](https://arxiv.org/abs/1904.03870)                                                                                                     | SDVC               | 2019/04 | [Link](https://github.com/ranjaykrishna/densevid_eval)                                    | CVPR 2019         |
+| [Streamlined Dense Video Captioning](https://arxiv.org/abs/1904.03870)                                                                                                     | SDVC               | 2019/04 | [Evaluation](https://github.com/ranjaykrishna/densevid_eval)                                    | CVPR 2019         |
 
 </details>
 
-### Complete Dataset List by Release Date
+## Complete Dataset List by Release Date
+
 <details> <summary>Benchmarks & Datasets</summary>
 
 | Paper                                                                                                                                                  | Dataset            | Date    | Link                                                                | Venue        |
@@ -513,6 +523,7 @@ This list serves as a reference for researchers and practitioners exploring the 
 | [IPIBench: Evaluating Interactive Proactive Intelligence of MLLMs under Continuous Streams](https://arxiv.org/abs/2605.27074)                         | IPIBench           | 2026/05 | [Link](https://lijinzhao30.github.io/IPIBench/)                     | NeurIPS 2026 |
 | [BoxComm: Benchmarking Category-Aware Commentary Generation and Narration Rhythm in Boxing](https://arxiv.org/abs/2604.04419) | BoxComm | 2026/04 | [Link](https://huggingface.co/datasets/gouba2333/BoxComm-Dataset) | arXiv |
 | [Don't Pause! Every prediction matters in a streaming video](https://arxiv.org/abs/2604.24317) | SPOT-Bench | 2026/04 | [Link](https://huggingface.co/datasets/cvml-nus/spot-bench) | NeurIPS 2026 |
+| [SocialOmni: Benchmarking Audio-Visual Social Interactivity in Omni Models](https://arxiv.org/abs/2603.16859v4) | SocialOmni | 2026/03 | [Link](https://mac-automl.github.io/SocialOmni/) | AAAI 2027 |
 | [SVCBench: A Streaming Video Counting Benchmark for Spatial-Temporal State Maintenance](https://arxiv.org/abs/2603.12703) | SVCBench | 2026/03 | [Link](https://github.com/buaa-colalab/SVCBench) | ECCV 2026 |
 | [PEARL: Personalized Streaming Video Understanding Model](https://arxiv.org/abs/2603.20422) | PEARL-Bench | 2026/03 | [Link](https://huggingface.co/datasets/zyh200727/PEARL-Data) | arXiv |
 | [RIVER: A Real-Time Interaction Benchmark for Video LLMs](https://arxiv.org/abs/2603.03985)                                                            | RIVER Bench        | 2026/03 | [Link](https://github.com/OpenGVLab/RIVER)                          | ICLR 2026    |
